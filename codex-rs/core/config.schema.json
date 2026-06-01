@@ -1480,6 +1480,10 @@
           "description": "Friendly display name.",
           "type": "string"
         },
+        "prompt_cache_retention": {
+          "description": "Prompt-cache retention policy to request on the Responses/Chat Completions API (Azure OpenAI). Sent verbatim as `prompt_cache_retention` in the request body. Supported values are provider-defined, e.g. `\"24h\"` (extended retention) or `\"in_memory\"`. When unset, the field is omitted and the provider's default applies.",
+          "type": "string"
+        },
         "query_params": {
           "additionalProperties": {
             "type": "string"

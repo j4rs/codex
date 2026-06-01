@@ -210,6 +210,7 @@ mod tests {
 
     fn provider_info_with_command_auth() -> ModelProviderInfo {
         ModelProviderInfo {
+            prompt_cache_retention: None,
             auth: Some(ModelProviderAuthInfo {
                 command: "print-token".to_string(),
                 args: Vec::new(),

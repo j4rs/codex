@@ -105,6 +105,12 @@ pub struct ModelProviderInfo {
     /// Which wire protocol this provider expects.
     #[serde(default)]
     pub wire_api: WireApi,
+    /// Prompt-cache retention policy to request on the Responses/Chat
+    /// Completions API (Azure OpenAI). Sent verbatim as `prompt_cache_retention`
+    /// in the request body. Supported values are provider-defined, e.g.
+    /// `"24h"` (extended retention) or `"in_memory"`. When unset, the field is
+    /// omitted and the provider's default applies.
+    pub prompt_cache_retention: Option<String>,
     /// Optional query parameters to append to the base URL.
     pub query_params: Option<HashMap<String, String>>,
     /// Additional HTTP headers to include in requests to this provider where
@@ -261,6 +267,7 @@ impl ModelProviderInfo {
             name: self.name.clone(),
             base_url,
             query_params: self.query_params.clone(),
+            prompt_cache_retention: self.prompt_cache_retention.clone(),
             headers,
             retry,
             stream_idle_timeout: self.stream_idle_timeout(),
@@ -320,6 +327,7 @@ impl ModelProviderInfo {
         ModelProviderInfo {
             name: OPENAI_PROVIDER_NAME.into(),
             base_url,
+            prompt_cache_retention: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,
@@ -359,6 +367,7 @@ impl ModelProviderInfo {
         ModelProviderInfo {
             name: AMAZON_BEDROCK_PROVIDER_NAME.into(),
             base_url: Some(AMAZON_BEDROCK_DEFAULT_BASE_URL.into()),
+            prompt_cache_retention: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,
@@ -496,6 +505,7 @@ pub fn create_oss_provider_with_base_url(base_url: &str, wire_api: WireApi) -> M
     ModelProviderInfo {
         name: "gpt-oss".into(),
         base_url: Some(base_url.into()),
+        prompt_cache_retention: None,
         env_key: None,
         env_key_instructions: None,
         experimental_bearer_token: None,

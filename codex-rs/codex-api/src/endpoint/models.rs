@@ -138,6 +138,7 @@ mod tests {
 
     fn provider(base_url: &str) -> Provider {
         Provider {
+            prompt_cache_retention: None,
             name: "test".to_string(),
             base_url: base_url.to_string(),
             query_params: None,

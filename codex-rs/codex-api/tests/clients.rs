@@ -125,6 +125,7 @@ impl AuthProvider for StaticAuth {
 
 fn provider(name: &str) -> Provider {
     Provider {
+        prompt_cache_retention: None,
         name: name.to_string(),
         base_url: "https://example.com/v1".to_string(),
         query_params: None,

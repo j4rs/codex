@@ -166,6 +166,9 @@ fn model_provider_from_proto(
     let info = ModelProviderInfo {
         name: provider.name,
         base_url: provider.base_url,
+        // Remote thread-config providers don't carry a retention policy; it's a
+        // local-config concern (defaults to None = provider default).
+        prompt_cache_retention: None,
         env_key: provider.env_key,
         env_key_instructions: provider.env_key_instructions,
         experimental_bearer_token: provider.experimental_bearer_token,
@@ -482,6 +485,7 @@ mod tests {
         ModelProviderInfo {
             name: "Local".to_string(),
             base_url: Some("http://127.0.0.1:8061/api/codex".to_string()),
+            prompt_cache_retention: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,

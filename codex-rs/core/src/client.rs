@@ -783,6 +783,7 @@ impl ModelClient {
             include,
             service_tier,
             prompt_cache_key,
+            prompt_cache_retention: provider.prompt_cache_retention.clone(),
             text,
             client_metadata: Some(HashMap::from([(
                 X_CODEX_INSTALLATION_ID_HEADER.to_string(),

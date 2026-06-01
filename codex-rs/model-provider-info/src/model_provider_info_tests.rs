@@ -12,6 +12,7 @@ name = "Ollama"
 base_url = "http://localhost:11434/v1"
         "#;
     let expected_provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Ollama".into(),
         base_url: Some("http://localhost:11434/v1".into()),
         env_key: None,
@@ -44,6 +45,7 @@ env_key = "AZURE_OPENAI_API_KEY"
 query_params = { api-version = "2025-04-01-preview" }
         "#;
     let expected_provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Azure".into(),
         base_url: Some("https://xxxxx.openai.azure.com/openai".into()),
         env_key: Some("AZURE_OPENAI_API_KEY".into()),
@@ -79,6 +81,7 @@ http_headers = { "X-Example-Header" = "example-value" }
 env_http_headers = { "X-Example-Env-Header" = "EXAMPLE_ENV_VAR" }
         "#;
     let expected_provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Example".into(),
         base_url: Some("https://example.com".into()),
         env_key: Some("API_KEY".into()),
@@ -142,6 +145,7 @@ fn test_supports_remote_compaction_for_openai() {
 #[test]
 fn test_supports_remote_compaction_for_azure_name() {
     let provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Azure".into(),
         base_url: Some("https://example.com/openai".into()),
         env_key: Some("AZURE_OPENAI_API_KEY".into()),
@@ -167,6 +171,7 @@ fn test_supports_remote_compaction_for_azure_name() {
 #[test]
 fn test_supports_remote_compaction_for_non_openai_non_azure_provider() {
     let provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Example".into(),
         base_url: Some("https://example.com/v1".into()),
         env_key: Some("API_KEY".into()),
@@ -244,6 +249,7 @@ fn test_create_amazon_bedrock_provider() {
     assert_eq!(
         ModelProviderInfo::create_amazon_bedrock_provider(/*aws*/ None),
         ModelProviderInfo {
+            prompt_cache_retention: None,
             name: "Amazon Bedrock".to_string(),
             base_url: Some("https://bedrock-mantle.us-east-1.api.aws/openai/v1".to_string()),
             env_key: None,
@@ -301,6 +307,7 @@ fn test_built_in_model_providers_include_amazon_bedrock() {
 #[test]
 fn test_merge_configured_model_providers_adds_custom_provider() {
     let custom_provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         name: "Custom".to_string(),
         base_url: Some("https://example.com/v1".to_string()),
         ..ModelProviderInfo::default()
@@ -325,6 +332,7 @@ fn test_merge_configured_model_providers_applies_amazon_bedrock_profile_override
     let configured_model_providers = std::collections::HashMap::from([(
         AMAZON_BEDROCK_PROVIDER_ID.to_string(),
         ModelProviderInfo {
+            prompt_cache_retention: None,
             aws: Some(ModelProviderAwsAuthInfo {
                 profile: Some("codex-bedrock".to_string()),
                 region: Some("us-west-2".to_string()),
@@ -356,6 +364,7 @@ fn test_merge_configured_model_providers_rejects_amazon_bedrock_non_default_fiel
     let configured_model_providers = std::collections::HashMap::from([(
         AMAZON_BEDROCK_PROVIDER_ID.to_string(),
         ModelProviderInfo {
+            prompt_cache_retention: None,
             name: "Custom Bedrock".to_string(),
             aws: Some(ModelProviderAwsAuthInfo {
                 profile: Some("codex-bedrock".to_string()),
@@ -382,6 +391,7 @@ fn test_merge_configured_model_providers_allows_amazon_bedrock_default_fields() 
     let configured_model_providers = std::collections::HashMap::from([(
         AMAZON_BEDROCK_PROVIDER_ID.to_string(),
         ModelProviderInfo {
+            prompt_cache_retention: None,
             aws: Some(ModelProviderAwsAuthInfo {
                 profile: None,
                 region: None,
@@ -403,6 +413,7 @@ fn test_merge_configured_model_providers_allows_amazon_bedrock_default_fields() 
 #[test]
 fn test_validate_provider_aws_rejects_conflicting_auth() {
     let provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         aws: Some(ModelProviderAwsAuthInfo {
             profile: None,
             region: None,
@@ -421,6 +432,7 @@ fn test_validate_provider_aws_rejects_conflicting_auth() {
 #[test]
 fn test_validate_provider_aws_rejects_websockets() {
     let provider = ModelProviderInfo {
+        prompt_cache_retention: None,
         aws: Some(ModelProviderAwsAuthInfo {
             profile: None,
             region: None,

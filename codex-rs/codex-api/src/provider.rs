@@ -44,6 +44,10 @@ pub struct Provider {
     pub name: String,
     pub base_url: String,
     pub query_params: Option<HashMap<String, String>>,
+    /// Optional `prompt_cache_retention` to send in Responses/Chat Completions
+    /// request bodies (e.g. Azure OpenAI `"24h"` extended retention). Omitted
+    /// from the request when `None`.
+    pub prompt_cache_retention: Option<String>,
     pub headers: HeaderMap,
     pub retry: RetryConfig,
     pub stream_idle_timeout: Duration,
